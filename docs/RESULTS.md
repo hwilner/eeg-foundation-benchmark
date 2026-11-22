@@ -52,7 +52,7 @@
 | SSL encoder + fine-tune | TUSZ | AUROC/AUPRC | — | — | Fixed subject-wise split | Pending #10 |
 | Task-specific baseline | TUSZ | AUROC/AUPRC | — | — | Fixed subject-wise split | Pending #10 |
 | SSL encoder + linear probe | TUAB | AUROC/AUPRC | — | — | Fixed subject-wise split | Pending #10 |
-| SSL encoder + fine-tune | TUAB | AUROC/AUPRC | — | — | Fixed subject-wise split | Pending #10 |
+| SSL encoder + fine-tune | TUSZ | AUROC/AUPRC | — | — | Fixed subject-wise split | Pending #10 |
 | Task-specific baseline | TUAB | AUROC/AUPRC | — | — | Fixed subject-wise split | Pending #10 |
 | Session-scale model | Ablation | Task metrics | — | — | Fixed subject-wise split | Pending #13 |
 | Window-level model | Ablation | Task metrics | — | — | Fixed subject-wise split | Pending #13 |
@@ -75,8 +75,9 @@
 | `main` | `74392c3` | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 13 passed, 1 skipped, 0 failed (19.52 s) | Python 3.12.12, CPU, torch 2.8.0+cu128, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0 | `tests/test_tuh.py` skipped because optional `pyedflib` is not installed. |
 | `fix/seeded-benchmark-init` | `d1065be` | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 13 passed, 1 skipped, 0 failed (17.48 s) | Same as above | Branch code tree matches the seeded-benchmark fix already merged into `main`; it lacks only the later root `results.md` documentation commits. |
 | `main` | `d7b7207` | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 17 passed, 0 skipped, 0 failed (22.2 s) | Python 3.12.12, CPU, torch 2.8.0+cu128, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0, pyedflib 0.1.42 | Post-#19 (Google-style docstrings) and #20 part 1 (benchmark-test hardening) tree; pyedflib installed, so the four `tests/test_tuh.py` EDF staging tests run instead of skipping. |
+| `main` | `e6bc025` | `python -m pytest -q` | 17 passed, 0 skipped, 0 failed (21.49 s) | Python 3.12.12, CPU, torch 2.8.0+cu128, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0, pyedflib 0.1.42 | Fresh codeload tarball; same environment as the row above. This run also re-ran the full public-demo pipeline (staging → 15-epoch pretraining → benchmark); see `reports/VERIFICATION_RERUN.md`. |
 
-*Table 7. Cheap-test audits (2026-11-17). Heavy compute — TUEG pretraining (#6), cross-task benchmarks (#10/#12), and leaderboard reproduction (#17) — is deferred: needs environment/data and issue-gated corpus access.*
+*Table 7. Cheap-test audits (2026-11-17, 2026-11-22). Heavy compute — TUEG pretraining (#6), cross-task benchmarks (#10/#12), and leaderboard reproduction (#17) — is deferred: needs environment/data and issue-gated corpus access.*
 
 ## Negative and boundary results
 
@@ -85,3 +86,4 @@
 - No clinical claim is supported by the current synthetic or public-demo validations.
 - The docstring-style gap (issue #19) was closed on 2026-11-17: every public module, class, function, and method across `src/`, `scripts/`, and `tests/` now carries a Google-style docstring. The change was documentation-only, verified logic-identical by docstring-stripped AST comparison against the pre-change tree.
 - The root-level [../results.md](../results.md) documents a separate robustness finding: the benchmark test passed in isolation but was not robust under resource contention. That note concerns test reliability, not a scientific result. Two of its three recommendations are implemented in issue #20 (single-thread pinning and a declared wall-clock budget in `tests/test_benchmark.py`); the third — a CI workflow under `.github/workflows/` — could not be pushed by the automation token (missing `workflow` scope) and awaits owner action, with the exact YAML attached to issue #20.
+- **Artifact-provenance finding (2026-11-22, full log in `reports/VERIFICATION_RERUN.md`).** A clean-checkout re-run of the public-demo pipeline reproduced staging exactly (243 windows) and pretraining within float tolerance (MSE 0.9826 → 0.9324 vs committed 0.9808 → 0.9326), and the benchmark's from-scratch arm reproduced (AUROC 0.9190 vs 0.9182). The SSL-pretrained probe arm did **not** reproduce (AUROC 0.6153 vs committed 0.7341): the committed CSV predates the 2026-10-03 seeding fix (`010cb92`, issue #18) and was produced by the unseeded code path, so its SSL-arm point value is not reproducible by the current harness. The Table 2 conclusion (from-scratch wins the tiny demo) is unchanged in the re-run. Regenerating `reports/benchmark_results_eegmmidb.csv` under the seeded harness is recommended as an owner action and is tracked on issue #17.
