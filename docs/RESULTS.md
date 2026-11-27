@@ -76,8 +76,9 @@
 | `fix/seeded-benchmark-init` | `d1065be` | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 13 passed, 1 skipped, 0 failed (17.48 s) | Same as above | Branch code tree matches the seeded-benchmark fix already merged into `main`; it lacks only the later root `results.md` documentation commits. |
 | `main` | `d7b7207` | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 17 passed, 0 skipped, 0 failed (22.2 s) | Python 3.12.12, CPU, torch 2.8.0+cu128, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0, pyedflib 0.1.42 | Post-#19 (Google-style docstrings) and #20 part 1 (benchmark-test hardening) tree; pyedflib installed, so the four `tests/test_tuh.py` EDF staging tests run instead of skipping. |
 | `main` | `e6bc025` | `python -m pytest -q` | 17 passed, 0 skipped, 0 failed (21.49 s) | Python 3.12.12, CPU, torch 2.8.0+cu128, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0, pyedflib 0.1.42 | Fresh codeload tarball; same environment as the row above. This run also re-ran the full public-demo pipeline (staging → 15-epoch pretraining → benchmark); see `reports/VERIFICATION_RERUN.md`. |
+| `main` | `25010c1` | `python -m pytest -q` | 17 passed, 0 skipped, 0 failed (22.87 s) | Python 3.12.12, CPU, torch 2.8.0+cu128, numpy 2.2.5, pandas 2.3.2, scipy 1.16.2, scikit-learn 1.7.2, pytest 9.2.0, pyedflib 0.1.42 | Fresh codeload tarball; third independent verification of the unchanged head (tree identical to the `e6bc025` row's tested tree). All 17 tests green, including the four `tests/test_tuh.py` EDF staging tests. |
 
-*Table 7. Cheap-test audits (2026-11-17, 2026-11-22). Heavy compute — TUEG pretraining (#6), cross-task benchmarks (#10/#12), and leaderboard reproduction (#17) — is deferred: needs environment/data and issue-gated corpus access.*
+*Table 7. Cheap-test audits (2026-11-17, 2026-11-22, 2026-11-27). Heavy compute — TUEG pretraining (#6), cross-task benchmarks (#10/#12), and leaderboard reproduction (#17) — is deferred: needs environment/data and issue-gated corpus access.*
 
 ## Negative and boundary results
 
