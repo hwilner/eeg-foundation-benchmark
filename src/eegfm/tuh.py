@@ -109,16 +109,20 @@ def _read_edf_pyedflib(path: Path):
     with pyedflib.EdfReader(str(path)) as f:
         labels = f.getSignalLabels()
         sfreqs = [f.getSampleFrequency(i) for i in range(f.signals_in_file)]
-        n = f.getNSamples()
-        data = np.stack(
-            [f.readSignal(i) for i in range(f.signals_in_file)], axis=0
-        ).astype(np.float64)
+        # Read the channels one at a time: stacking them requires equal
+        # lengths, and a recording with mixed sampling rates has channels
+        # of different lengths. The rate check below must therefore run
+        # before the stack, otherwise the caller sees NumPy's shape error
+        # instead of the documented heterogeneous-rates message.
+        channels = [f.readSignal(i) for i in range(f.signals_in_file)]
     if len(set(np.round(sfreqs, 6))) != 1:
         raise ValueError(f"{path}: heterogeneous sampling rates {set(sfreqs)}")
-    if len({n_i for n_i in n}) != 1:
-        # truncate to shortest channel
-        m = min(n)
-        data = data[:, :m]
+    lengths = [len(c) for c in channels]
+    if len(set(lengths)) != 1:
+        # Truncate to the shortest channel so the stack is rectangular.
+        m = min(lengths)
+        channels = [c[:m] for c in channels]
+    data = np.stack(channels, axis=0).astype(np.float64)
     return data, float(sfreqs[0]), labels
 
 
