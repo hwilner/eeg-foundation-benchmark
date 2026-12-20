@@ -1,6 +1,7 @@
 """Tests for channel standardization, the dataset interface, and model shapes."""
 
 import numpy as np
+import pytest
 import torch
 
 from eegfm.data import EEGWindowDataset, standardize_channels
@@ -21,7 +22,11 @@ def test_standardize_channels_preserves_known_signal():
     """Reprojection preserves a planted known signal on matched channels."""
     rng = np.random.default_rng(0)
     t = np.arange(64) / 64.0
-    sig = np.sin(2 * np.pi * 8 * t)[None, None, :].repeat(2, 0)
+    # Two channels carry the planted signal and two carry noise, so the batch
+    # has one channel per name in the list below.
+    sig = np.broadcast_to(
+        np.sin(2 * np.pi * 8 * t)[None, None, :], (2, 2, 64)
+    )
     x = np.concatenate([sig, rng.normal(size=(2, 2, 64))], axis=1).astype(np.float32)
     out = standardize_channels(x, ["C3", "C4", "XX1", "XX2"], ["C3", "C4"])
     np.testing.assert_allclose(out[:, 0], sig[:, 0], atol=1e-6)
@@ -71,3 +76,19 @@ def test_channel_masked_reconstruction_shapes():
     mask_c = mask.view(3, 4, 4)
     assert (mask_c.all(-1) | ~mask_c.any(-1)).all()
     assert mask.any() and (~mask).any()
+
+
+def test_standardize_channels_rejects_mismatched_name_count():
+    """A name list that does not cover every channel is refused.
+
+    The names index into axis 1 of the window batch, so a shorter list
+    silently drops the tail of the batch and a longer one indexes past its
+    end. Either way the caller must not receive a plausible-looking array.
+    """
+    x = np.zeros((2, 4, 5), dtype=np.float32)
+
+    with pytest.raises(ValueError, match="source_channels has 3 names but x has 4"):
+        standardize_channels(x, ["C3", "C4", "FZ"], ["FZ", "C3", "C4", "PZ"])
+
+    with pytest.raises(ValueError, match="source_channels has 5 names but x has 4"):
+        standardize_channels(x, ["C3", "C4", "FZ", "PZ", "OZ"], ["FZ", "C3"])

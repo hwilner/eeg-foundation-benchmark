@@ -105,3 +105,96 @@ def test_resample_signal():
     assert y.shape == (3, 128)
     z = tuh.resample_signal(x, 128.0, 128.0)
     assert np.array_equal(z, x)
+
+
+def _write_mixed_rate_edf(path, rates):
+    """Write an EDF whose channels are declared at different sampling rates.
+
+    Args:
+        path: Destination EDF path.
+        rates: One sampling rate in Hz per channel.
+    """
+    writer = pyedflib.EdfWriter(str(path), len(rates))
+    for i, rate in enumerate(rates):
+        writer.setSignalHeader(
+            i,
+            {
+                "label": f"EEG C{i}-REF",
+                "dimension": "uV",
+                "sample_frequency": float(rate),
+                "physical_min": -200.0,
+                "physical_max": 200.0,
+                "digital_min": -32768,
+                "digital_max": 32767,
+                "prefilter": "",
+                "transducer": "",
+            },
+        )
+    writer.writeSamples(
+        [np.sin(np.arange(int(rate)) / 8.0) for rate in rates]
+    )
+    writer.close()
+
+
+def test_read_edf_rejects_heterogeneous_sampling_rates(tmp_path):
+    """A mixed-rate recording raises the documented error, not NumPy's.
+
+    The reader must reject a recording whose channels do not share one
+    sampling rate *before* it stacks the channels, because a mixed-rate
+    recording has channels of different lengths and NumPy would otherwise
+    raise an opaque shape error from inside the stack.
+    """
+    edf = tmp_path / "mixed_rate.edf"
+    _write_mixed_rate_edf(edf, [128.0, 64.0])
+
+    with pytest.raises(ValueError) as excinfo:
+        tuh._read_edf_pyedflib(edf)
+
+    message = str(excinfo.value)
+    assert "heterogeneous sampling rates" in message
+    assert "mixed_rate.edf" in message
+
+
+def test_read_edf_truncates_channels_of_differing_length(monkeypatch, tmp_path):
+    """Channels of differing length are truncated to the shortest one.
+
+    A recording whose channels share one sampling rate but carry different
+    numbers of samples is read by truncating every channel to the shortest,
+    so the stacked array is rectangular. The EDF format ties a channel's
+    length to its sampling rate, so the unequal-length case is staged with
+    a stub reader that reports one shared rate and two channel lengths.
+    """
+
+    class StubReader:
+        """Minimal stand-in for ``pyedflib.EdfReader`` with unequal channels."""
+
+        signals_in_file = 2
+
+        def __init__(self, path):
+            self.path = path
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc_info):
+            return False
+
+        def getSignalLabels(self):
+            return ["EEG C0-REF", "EEG C1-REF"]
+
+        def getSampleFrequency(self, index):
+            return 128.0
+
+        def getNSamples(self):
+            return [200, 120]
+
+        def readSignal(self, index):
+            return np.zeros([200, 120][index], dtype=np.float64)
+
+    monkeypatch.setattr(pyedflib, "EdfReader", StubReader)
+
+    data, sfreq, labels = tuh._read_edf_pyedflib(tmp_path / "stub.edf")
+
+    assert data.shape == (2, 120)
+    assert sfreq == 128.0
+    assert len(labels) == 2

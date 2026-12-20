@@ -41,7 +41,19 @@ def standardize_channels(
         Array of shape (n_samples, len(target_channels), n_times) with the
         source channels reordered into the target layout and missing
         channels zero-filled, with the same dtype as `x`.
+
+    Raises:
+        ValueError: If `source_channels` does not have one name per channel
+            of `x`.
     """
+    if len(source_channels) != x.shape[1]:
+        # The names index into axis 1 of `x`, so a list of a different length
+        # either drops channels of `x` without a word or indexes past its
+        # end. Refuse instead of returning a plausible-looking array.
+        raise ValueError(
+            f"source_channels has {len(source_channels)} names but x has "
+            f"{x.shape[1]} channels"
+        )
     src_index = {ch.upper(): i for i, ch in enumerate(source_channels)}
     out = np.zeros((x.shape[0], len(target_channels), x.shape[2]), dtype=x.dtype)
     for j, ch in enumerate(target_channels):

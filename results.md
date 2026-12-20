@@ -3,6 +3,15 @@
 **Generated 2026-11-02 by executing this repository's own test suite against the
 current `main`.**
 
+## Current suite size
+
+The suite now collects **20** tests. The number above is the one the
+validation record of [docs/RESULTS.md](docs/RESULTS.md) quotes for the
+current tree, and `tools/check_test_count.py` collects the suite and compares
+the two, so a test that is added, removed or silently skipped cannot leave
+the documents stating a count that has stopped being true. The check runs in
+CI on every push and pull request.
+
 ## Verification run
 
 | Metric | Value |
@@ -55,9 +64,10 @@ the *robustness of the test*, not about the correctness of the model.
    fix a false test assertion" is in this direction).
 2. **Make the timeout explicit.** The test should declare its own expected budget
    so a starved run fails with a clear message rather than a harness timeout.
-3. **Add CI.** Unlike `kimi-delta-attention`, this repository has no workflow
-   runs on GitHub Actions, so nothing catches this in an automated, controlled
-   environment today.
+3. **Add CI.** Unlike `kimi-delta-attention`, this repository had no workflow
+   runs on GitHub Actions, so nothing caught this in an automated, controlled
+   environment. Added on 2026-12-20 (issue #23); see the implementation
+   status below.
 
 ### Implementation status (2026-12-06)
 
@@ -68,11 +78,15 @@ the *robustness of the test*, not about the correctness of the model.
 2. **Implemented** (commit `d7b7207`, issue #20). The heavy comparison test
    declares `BUDGET_SECONDS = 300` and fails with a clear "machine is likely
    under heavy load — rerun on an idle machine" message when exceeded.
-3. **Blocked — owner action required.** The CI workflow cannot be pushed by any
-   automation token: five attempts (2026-11-17 through 2026-12-06) were rejected
-   with `403 Forbidden: insufficient scopes` because the tokens lack the
-   `workflow` scope. The exact YAML to commit as `.github/workflows/ci.yml` is
-   attached to issue #20.
+3. **Implemented (2026-12-20, issue #23).** The CI workflow is committed at
+   `.github/workflows/ci.yml` and runs the suite on Python 3.10, 3.11 and
+   3.12 on every push and pull request, with the optional `pyedflib` extra
+   installed so the EDF staging tests run instead of being skipped. The
+   earlier blocker is gone: the five attempts of 2026-11-17 through 2026-12-06
+   were rejected with `403 Forbidden: insufficient scopes` because those tokens
+   lacked the `workflow` scope, and the token used on 2026-12-20 carries it.
+   The workflow also runs `tools/check_test_count.py`, which collects the
+   suite and compares the count with the one these documents quote.
 
 **Contention verification (2026-12-06).** The hardening was stress-tested under
 measured 3× CPU contention (six busy workers on two cores) for the first time.
