@@ -78,6 +78,8 @@ The separate root-level [results.md](results.md) is retained as a test-robustnes
 | `scripts/run_pretrain.py` | One-command SSL pretraining on staged windows; saves `encoder.pt` + loss history. |
 | `scripts/run_benchmark.py` | One-command benchmark on staged labeled windows (`--public-demo-task`: eyes-open vs eyes-closed on eegmmidb) or synthetic data. |
 | `tests/` | Synthetic-signal tests: forward shapes, pretraining loss reduction, pretrained probe beats from-scratch baseline; EDF staging tests on synthetic EDF fixtures. |
+| `tools/check_test_count.py` | Collects the suite and compares the test count with the one the documents quote, so a stale count is caught. |
+| `.github/workflows/ci.yml` | Runs the suite on Python 3.10, 3.11 and 3.12 on every push and pull request, with the optional `pyedflib` extra installed. |
 | `reports/` | Small derived results from the public-data validation run (eegmmidb): pretraining loss history and benchmark table. |
 | `docs/` | Research status, methods scope, data access (TUH DUA) guidance, paper-style results, and contribution guidance. |
 
@@ -88,7 +90,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-All tests run on CPU using synthetic signals; no corpus access is required. The EDF staging tests are skipped unless the optional `pyedflib` dependency is installed. See [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md) for TUH EEG Corpus access (free for research, signed DUA with Temple University required).
+All tests run on CPU using synthetic signals; no corpus access is required. The EDF staging tests are skipped unless the optional `pyedflib` dependency is installed. The same command runs in CI on every push and pull request; see [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md) for TUH EEG Corpus access (free for research, signed DUA with Temple University required).
 
 ## One-command pipeline
 
