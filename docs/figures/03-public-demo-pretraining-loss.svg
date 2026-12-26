@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- source_sha256: 5fb96453363e7a80b92b65c4fd74a2a1a119203c1d4b2d8a5bcecd07557b69e2 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-labelledby="title desc">
+<title id="title">Public-demo pretraining loss</title>
+<desc id="desc">Line plot of channel-masked reconstruction MSE over the committed 15-epoch PhysioNet eegmmidb validation run. This is a pipeline-validation figure, not a TUH corpus result.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="360.0" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#111827">Public-demo pretraining loss</text>
+<text x="360.0" y="53" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4b5563">PhysioNet eegmmidb validation; not a TUH corpus result</text>
+<line x1="92" y1="396.00" x2="678" y2="396.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="400.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">0.92</text>
+<line x1="92" y1="356.25" x2="678" y2="356.25" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="360.25" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">0.93</text>
+<line x1="92" y1="316.50" x2="678" y2="316.50" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="320.50" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">0.94</text>
+<line x1="92" y1="276.75" x2="678" y2="276.75" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="280.75" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">0.95</text>
+<line x1="92" y1="237.00" x2="678" y2="237.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="241.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">0.96</text>
+<line x1="92" y1="197.25" x2="678" y2="197.25" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="201.25" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">0.97</text>
+<line x1="92" y1="157.50" x2="678" y2="157.50" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="161.50" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">0.98</text>
+<line x1="92" y1="117.75" x2="678" y2="117.75" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="121.75" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">0.99</text>
+<line x1="92" y1="78.00" x2="678" y2="78.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="82.00" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">1.00</text>
+<text x="92.00" y="431" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">1</text>
+<text x="259.43" y="431" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">5</text>
+<text x="468.71" y="431" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">10</text>
+<text x="678.00" y="431" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">15</text>
+<line x1="92" y1="78" x2="92" y2="396" stroke="#111827" stroke-width="1.4"/>
+<line x1="92" y1="396" x2="678" y2="396" stroke="#111827" stroke-width="1.4"/>
+<path d="M92.00,154.46 L133.86,198.83 L175.71,205.61 L217.57,222.10 L259.43,237.23 L301.29,258.39 L343.14,277.44 L385.00,289.11 L426.86,301.14 L468.71,314.86 L510.57,321.92 L552.43,336.50 L594.29,337.74 L636.14,342.68 L678.00,346.09" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92.00" cy="154.46" r="4" fill="#2563eb">
+<title>Epoch 1: MSE 0.9808</title>
+</circle>
+<circle cx="133.86" cy="198.83" r="4" fill="#2563eb">
+<title>Epoch 2: MSE 0.9696</title>
+</circle>
+<circle cx="175.71" cy="205.61" r="4" fill="#2563eb">
+<title>Epoch 3: MSE 0.9679</title>
+</circle>
+<circle cx="217.57" cy="222.10" r="4" fill="#2563eb">
+<title>Epoch 4: MSE 0.9637</title>
+</circle>
+<circle cx="259.43" cy="237.23" r="4" fill="#2563eb">
+<title>Epoch 5: MSE 0.9599</title>
+</circle>
+<circle cx="301.29" cy="258.39" r="4" fill="#2563eb">
+<title>Epoch 6: MSE 0.9546</title>
+</circle>
+<circle cx="343.14" cy="277.44" r="4" fill="#2563eb">
+<title>Epoch 7: MSE 0.9498</title>
+</circle>
+<circle cx="385.00" cy="289.11" r="4" fill="#2563eb">
+<title>Epoch 8: MSE 0.9469</title>
+</circle>
+<circle cx="426.86" cy="301.14" r="4" fill="#2563eb">
+<title>Epoch 9: MSE 0.9439</title>
+</circle>
+<circle cx="468.71" cy="314.86" r="4" fill="#2563eb">
+<title>Epoch 10: MSE 0.9404</title>
+</circle>
+<circle cx="510.57" cy="321.92" r="4" fill="#2563eb">
+<title>Epoch 11: MSE 0.9386</title>
+</circle>
+<circle cx="552.43" cy="336.50" r="4" fill="#2563eb">
+<title>Epoch 12: MSE 0.9350</title>
+</circle>
+<circle cx="594.29" cy="337.74" r="4" fill="#2563eb">
+<title>Epoch 13: MSE 0.9347</title>
+</circle>
+<circle cx="636.14" cy="342.68" r="4" fill="#2563eb">
+<title>Epoch 14: MSE 0.9334</title>
+</circle>
+<circle cx="678.00" cy="346.09" r="4" fill="#2563eb">
+<title>Epoch 15: MSE 0.9326</title>
+</circle>
+<text x="360.0" y="462" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">Epoch</text>
+<text x="24" y="237.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827" transform="rotate(-90 24 237.0)">Masked-channel reconstruction MSE</text>
+<text x="678" y="462" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">Source: reports/pretrain_history_eegmmidb.csv; 0.9808 → 0.9326 (4.9% reduction)</text>
+</svg>

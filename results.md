@@ -5,7 +5,7 @@ current `main`.**
 
 ## Current suite size
 
-The suite now collects **20** tests. The number above is the one the
+The suite now collects **26** tests. The number above is the one the
 validation record of [docs/RESULTS.md](docs/RESULTS.md) quotes for the
 current tree, and `tools/check_test_count.py` collects the suite and compares
 the two, so a test that is added, removed or silently skipped cannot leave

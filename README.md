@@ -10,7 +10,7 @@ Self-supervised learning could make EEG foundation models useful in clinical set
 
 *Figure 1. Benchmark concept: stage EDF recordings into a canonical montage, pretrain an encoder on unlabeled windows, then compare linear-probe and from-scratch evaluation on clinical downstream tasks.*
 
-**Current status:** implementation stage. The SSL framework (channel-masked reconstruction pretraining, linear-probe/fine-tune evaluation, benchmark runner) is implemented and validated on synthetic EEG; the corpus staging pipeline (`eegfm.tuh` + `scripts/`) is implemented and validated end-to-end on real public EEG (PhysioNet eegmmidb, open access — see `reports/`); the TUEG license request remains open as issue #1; no TUH corpus experiments have been run.
+**Current status:** implementation stage. The SSL framework (channel-masked reconstruction pretraining, linear-probe/fine-tune evaluation, benchmark runner) is implemented and validated on synthetic EEG; the corpus staging pipeline (`eegfm.tuh` + `scripts/`) is implemented and validated end-to-end on real public EEG (PhysioNet eegmmidb, open access — see `reports/`); the public-demo pretraining history has a deterministic, source-hashed figure contract (`figures/make_public_demo_loss_figure.py`); the TUEG license request remains open as issue #1; no TUH corpus experiments have been run.
 
 ## Extended introduction
 
@@ -40,7 +40,7 @@ The implemented pipeline uses a channel×time patch transformer encoder, MAE-sty
 | #12 | Benchmark encoder vs baselines on Sleep-EDF and CHB-MIT | #11 | Open |
 | #13 | Assemble leaderboard with CIs and session/window ablation | #10, #12 | Open |
 | #5 | Cross-task benchmark vs task-specific baselines | #4; tracked by #11/#10/#12/#13 | Open umbrella |
-| #16 | Figure scripts for Paper 1 results package | #5 | Open |
+| #16 | Figure scripts for Paper 1 results package | #5 | Open — public-demo loss figure committed; Paper 1 result figures remain blocked |
 | #15 | Release one-command evaluation harness for Papers 2–4 | #5 | Open |
 | #17 | Reproducibility re-run of leaderboard from clean checkout | #15 | Open |
 | #14 | Draft Paper 1 manuscript outline | #16 | Open |
@@ -51,7 +51,7 @@ The implemented pipeline uses a channel×time patch transformer encoder, MAE-sty
 
 ## Results
 
-Paper-style results live in [docs/RESULTS.md](docs/RESULTS.md). The committed public-EEG validation shows that the staging and pretraining pipeline runs end-to-end, while the tiny two-subject benchmark is explicitly **not** evidence of method superiority.
+Paper-style results live in [docs/RESULTS.md](docs/RESULTS.md). The committed public-EEG validation shows that the staging and pretraining pipeline runs end-to-end, while the tiny two-subject benchmark is explicitly **not** evidence of method superiority. The public-demo pretraining history is rendered as Figure 3 by `figures/make_public_demo_loss_figure.py`, which reads only the committed CSV and can verify the committed SVG/caption byte-for-byte with `--check`.
 
 | Result | Value | Interpretation |
 |---|---:|---|
@@ -81,6 +81,7 @@ The separate root-level [results.md](results.md) is retained as a test-robustnes
 | `tools/check_test_count.py` | Collects the suite and compares the test count with the one the documents quote, so a stale count is caught. |
 | `.github/workflows/ci.yml` | Runs the suite on Python 3.10, 3.11 and 3.12 on every push and pull request, with the optional `pyedflib` extra installed. |
 | `reports/` | Small derived results from the public-data validation run (eegmmidb): pretraining loss history and benchmark table. |
+| `figures/` | Deterministic figure scripts; currently the public-demo pretraining-loss figure, with `--check` byte verification against committed outputs. |
 | `docs/` | Research status, methods scope, data access (TUH DUA) guidance, paper-style results, and contribution guidance. |
 
 ## Use and validation
