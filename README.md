@@ -43,7 +43,7 @@ The implemented pipeline uses a channel×time patch transformer encoder, MAE-sty
 | #16 | Figure scripts for Paper 1 results package | #5 | Open — public-demo loss figure committed; Paper 1 result figures remain blocked |
 | #15 | Release one-command evaluation harness for Papers 2–4 | #5 | Open |
 | #17 | Reproducibility re-run of leaderboard from clean checkout | #15 | Open |
-| #14 | Draft Paper 1 manuscript outline | #16 | Open |
+| #14 | Draft Paper 1 manuscript outline | #16 | Open — draft outline committed 2026-12-31; owner review requested; result-figure claims remain gated on #16/#5 |
 | #2 | Assemble results package, harness, and manuscript outline | #5; tracked by #16/#15/#17/#14 | Open umbrella |
 | #19 | Convert mixed and placeholder docstrings to Google style | — | Open |
 
@@ -123,6 +123,7 @@ EEG, foundation models, self-supervised learning, seizure detection, clinical ne
 - [Extended introduction](docs/EXTENDED_INTRODUCTION.md)
 - [Materials and methods](docs/METHODS.md)
 - [Paper-style results](docs/RESULTS.md)
+- [Paper 1 manuscript outline (draft)](docs/MANUSCRIPT_OUTLINE.md)
 - [TUH EEG Corpus data access](docs/DATA_ACCESS.md)
 - [Test-robustness note](results.md)
 - [Contributing](CONTRIBUTING.md)
